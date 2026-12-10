@@ -99,6 +99,21 @@ instances left out of the calibration, and the training file the other 96.
 | `time_limit` | `10 m n / 1000` [s] |
 | `rpd` | `100 (makespan - best) / best` [%], with `best` the instance's best feasible makespan over both methods |
 
+## [constructive-ls](constructive-ls/runs.csv)
+
+The three constructive heuristics on their own, and the local search started from each, on the same 864 test
+instances and 5 seeds. These ran on a different machine (an i5-13600KF) from PT and MALNS (an i7-4790).
+
+| Column | Meaning |
+|---|---|
+| `method` | `random`, `greedy-random`, `greedy`, or `ls-` and the one the local search started from |
+| `time` | Run time [s] |
+| `stop` | Why the local search stopped, at a local optimum or by its time cap |
+| `rpd` | As above, but `best` is the instance's best feasible makespan over these six methods, PT and MALNS |
+
+
+## Re-evaluation
+
 Since each method computes its own makespan, every PT solution of the comparison was also evaluated again with
 Li et al.'s own evaluation, rewritten apart from the solver. That's
 [li2025-comparison/reevaluation.csv](li2025-comparison/reevaluation.csv), and all 4320 of them hold: same
