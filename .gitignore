@@ -1,0 +1,12 @@
+# builds
+bin/
+build/
+cmake-build*/
+
+# third-party code and data, fetched, not distributed
+external/li2025/
+instances/
+
+# python
+__pycache__/
+.venv/

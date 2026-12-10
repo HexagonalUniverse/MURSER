@@ -1,0 +1,150 @@
+diff --git a/MALNS.cpp b/MALNS.cpp
+index e0410a0..c6bf862 100644
+--- a/MALNS.cpp
++++ b/MALNS.cpp
+@@ -8,0 +9,4 @@
++// ---- MURSER: begin. our cli's entry (src/li2025/li2025.h); timing by ExecTime.
++#include <PTAPI/ExecTime.hpp>
++#include "li2025.h"
++// ---- MURSER: end.
+@@ -1014 +1018,7 @@ void CRVND()
+-int main()
++// ---- MURSER: begin. their main as our cli's entry: one instance, from the arguments. their loops over the instances: commented out.
++const int32_t li2025_machine_qtt_max    = Max_Nmach;
++const int32_t li2025_job_qtt_max        = Max_Njob;
++const int32_t li2025_run_qtt_default    = Time;
++
++int li2025_main(const char * const instance_filename, const int32_t machine_qtt, const int32_t job_qtt, const uint32_t seed, const int32_t run_qtt, const double time_limit)
++// ---- MURSER: end.
+@@ -1016,10 +1026,11 @@ int main()
+-	srand((unsigned)time(NULL));
+-	for (int NM = 1;NM <= NNMN;NM++) {
+-		switch (NM) {
+-		case 1:m = 2;n = 6;break;
+-		case 2:m = 2;n = 8;break;
+-		case 3:m = 3;n = 8;break;
+-		case 4:m = 3;n = 10;break;
+-		case 5:m = 5;n = 10;break;
+-		case 6:m = 5;n = 12;break;
+-		}
++	srand(seed); // MURSER: was srand((unsigned)time(NULL));
++	m = machine_qtt; n = job_qtt; // MURSER
++//MURSER//	for (int NM = 1;NM <= NNMN;NM++) {
++//MURSER//		switch (NM) {
++//MURSER//		case 1:m = 2;n = 6;break;
++//MURSER//		case 2:m = 2;n = 8;break;
++//MURSER//		case 3:m = 3;n = 8;break;
++//MURSER//		case 4:m = 3;n = 10;break;
++//MURSER//		case 5:m = 5;n = 10;break;
++//MURSER//		case 6:m = 5;n = 12;break;
++//MURSER//		}
+@@ -1027 +1038 @@ int main()
+-		m = 10;n = 300;
++//MURSER//		m = 10;n = 300;
+@@ -1041,15 +1052,15 @@ int main()
+-			for (int NS = 1;NS <= NNS;NS++) {
+-				switch (NS) {
+-				case 1:Max_st = 9;break;
+-				case 2:Max_st = 49;break;
+-				case 3:Max_st = 99;break;;
+-				case 4:Max_st = 124;break;
+-				}
+-				Max_st = 9;
+-				for (int Na = 1;Na <= NNa;Na++) {
+-					switch (Na)
+-					{
+-					case 1:alpha = 0.05;break;
+-					case 2:alpha = 0.5;break;
+-					}
+-					alpha = 0.05;
++//MURSER//			for (int NS = 1;NS <= NNS;NS++) {
++//MURSER//				switch (NS) {
++//MURSER//				case 1:Max_st = 9;break;
++//MURSER//				case 2:Max_st = 49;break;
++//MURSER//				case 3:Max_st = 99;break;;
++//MURSER//				case 4:Max_st = 124;break;
++//MURSER//				}
++//MURSER//				Max_st = 9;
++//MURSER//				for (int Na = 1;Na <= NNa;Na++) {
++//MURSER//					switch (Na)
++//MURSER//					{
++//MURSER//					case 1:alpha = 0.05;break;
++//MURSER//					case 2:alpha = 0.5;break;
++//MURSER//					}
++//MURSER//					alpha = 0.05;
+@@ -1073,9 +1084,9 @@ int main()
+-					for (int NA = 0;NA < NNA;NA++) {
+-						int na = ceil((double(NA + 1) / 2));
+-						switch (na) {
+-						case 1:Rf = 0.2;break;
+-						case 2:Rf = 0.6;break;
+-						case 3:Rf = 1.0;break;
+-						case 4:Rf = 1.4;break;
+-						case 5:Rf = 1.8;break;
+-						}
++//MURSER//					for (int NA = 0;NA < NNA;NA++) {
++//MURSER//						int na = ceil((double(NA + 1) / 2));
++//MURSER//						switch (na) {
++//MURSER//						case 1:Rf = 0.2;break;
++//MURSER//						case 2:Rf = 0.6;break;
++//MURSER//						case 3:Rf = 1.0;break;
++//MURSER//						case 4:Rf = 1.4;break;
++//MURSER//						case 5:Rf = 1.8;break;
++//MURSER//						}
+@@ -1083 +1094 @@ int main()
+-						TL = (double)10 * m * n / 1000;
++						TL = time_limit; // MURSER: was TL = (double)10 * m * n / 1000;
+@@ -1085,2 +1096,2 @@ int main()
+-						cout << "*********************the results of instance- " << NA + 1 << "*******************************" << endl;
+-						cout << "Max_st：" << Max_st << " " << "m：" << m << " " << "n：" << n << " " << "alpha：" << alpha << " " << "Rf：" << Rf << endl;
++//MURSER//						cout << "*********************the results of instance- " << NA + 1 << "*******************************" << endl;
++//MURSER//						cout << "Max_st：" << Max_st << " " << "m：" << m << " " << "n：" << n << " " << "alpha：" << alpha << " " << "Rf：" << Rf << endl;
+@@ -1088,2 +1099,2 @@ int main()
+-						char filename[200];
+-						sprintf_s(filename, "D:\\Benchmark-instances\\Large-sized-instances\\M%d_N%d_P%d_P%d_S%d_S%d_alpha%0.2f_Rf%0.2f_%d.txt", m, n, min_pt, max_pt, Min_st, Max_st, alpha, Rf, NA + 1);
++						const char * const filename = instance_filename; // MURSER: was char filename[200];
++//MURSER//						sprintf_s(filename, "D:\\Benchmark-instances\\Large-sized-instances\\M%d_N%d_P%d_P%d_S%d_S%d_alpha%0.2f_Rf%0.2f_%d.txt", m, n, min_pt, max_pt, Min_st, Max_st, alpha, Rf, NA + 1);
+@@ -1102 +1113 @@ int main()
+-						for (int IT = 0;IT < Time;IT++) {
++						for (int IT = 0;IT < run_qtt;IT++) { // MURSER: was Time
+@@ -1106 +1117 @@ int main()
+-							time_t IGAT_start_it, IGAT_finish_it, BXCPUT_it;
++//MURSER//							time_t IGAT_start_it, IGAT_finish_it, BXCPUT_it;
+@@ -1108 +1119 @@ int main()
+-							IGAT_start_it = clock();
++							PTAPI::ExecTime exec_time; // MURSER: was IGAT_start_it = clock();
+@@ -1138,2 +1149,2 @@ int main()
+-							BXCPUT_it = clock();
+-							BXCPUT = (double)(BXCPUT_it - IGAT_start_it) / CLOCKS_PER_SEC;//update the CPU time when the best solution is found
++//MURSER//							BXCPUT_it = clock();
++							BXCPUT = exec_time.get_time_us() / 1e6;//update the CPU time when the best solution is found // MURSER: was (double)(BXCPUT_it - IGAT_start_it) / CLOCKS_PER_SEC
+@@ -1256,2 +1267,2 @@ int main()
+-									BXCPUT_it = clock();
+-									BXCPUT = (double)(BXCPUT_it - IGAT_start_it) / CLOCKS_PER_SEC;//update the CPU time when the best solution is found
++//MURSER//									BXCPUT_it = clock();
++									BXCPUT = exec_time.get_time_us() / 1e6;//update the CPU time when the best solution is found // MURSER: was (double)(BXCPUT_it - IGAT_start_it) / CLOCKS_PER_SEC
+@@ -1328,2 +1339,2 @@ int main()
+-								IGAT_finish_it = clock();
+-								CPUT = (double)(IGAT_finish_it - IGAT_start_it) / CLOCKS_PER_SEC;
++//MURSER//								IGAT_finish_it = clock();
++								CPUT = exec_time.get_time_us() / 1e6; // MURSER: was (double)(IGAT_finish_it - IGAT_start_it) / CLOCKS_PER_SEC;
+@@ -1380 +1391 @@ int main()
+-						cout << "AvgObjectiveValue=" << (double)sum_Cmax / Time << " AvgMachineUsageCost=" << (double)sum_C / Time << endl;
++						cout << "AvgObjectiveValue=" << (double)sum_Cmax / run_qtt << " AvgMachineUsageCost=" << (double)sum_C / run_qtt << endl; // MURSER: was Time
+@@ -1382 +1393 @@ int main()
+-						cout << "genBest=" << (double)sumgen / Time << " BXCPUT=" << (double)sumtime / Time << endl;
++						cout << "genBest=" << (double)sumgen / run_qtt << " BXCPUT=" << (double)sumtime / run_qtt << endl; // MURSER: was Time
+@@ -1390 +1401 @@ int main()
+-					}
++//MURSER//					}
+@@ -1392,2 +1403,2 @@ int main()
+-				}
+-			}
++//MURSER//				}
++//MURSER//			}
+@@ -1395,2 +1406,3 @@ int main()
+-	}
+-	system("pause");
++//MURSER//	}
++//MURSER//	system("pause");
++	return 0; // MURSER

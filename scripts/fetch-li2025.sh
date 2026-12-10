@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# fetches li2025's instances and their MALNS, which this repository doesn't carry.
+#   instances/<name>.txt        the large instances: M20 from their main branch, M10 and M15 from UMRSRC.
+#   external/li2025/MALNS.cpp   their MALNS, with patches/li2025-MALNS.patch applied (entry point and timing).
+# usage: bash scripts/fetch-li2025.sh    from anywhere; needs git.
+
+set -e
+
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+source_url="https://github.com/19155162659/experimental-data-and-source-code.git"
+
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+git clone --quiet --depth 1 --branch main "$source_url" "$work/main"
+git clone --quiet --depth 1 --branch UMRSRC "$source_url" "$work/UMRSRC"
+
+mkdir -p "$repo/instances" "$repo/external/li2025"
+
+cp "$work"/main/Large-sized-instances3*/*.txt "$repo/instances/"
+cp "$work"/UMRSRC/Large-sized-instances1/*.txt "$work"/UMRSRC/Large-sized-instances2/*.txt "$repo/instances/"
+echo "instances: $(ls "$repo/instances" | wc -l)"
+
+cp "$work/UMRSRC/MALNS.cpp" "$repo/external/li2025/MALNS.cpp"
+cd "$repo"
+git apply --unidiff-zero --ignore-whitespace --directory=external/li2025 patches/li2025-MALNS.patch
+echo "MALNS: external/li2025/MALNS.cpp, patched"
