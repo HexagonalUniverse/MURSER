@@ -12,11 +12,12 @@ machine takes its own time on each job, and moving from one job to the next cost
 the machine and on both jobs. A job can't start before its release date, and each job consumes some resource on
 the machine it runs on, out of a budget the whole schedule shares.
 Under the [Graham notation](https://doi.org/10.1016/S0167-5060%2808%2970356-X) it can be expressed as:
-$$
-R_{ m } \; \mid \; 
+
+```math
+R_{ m } \; \mid \;
 s_{ i , j , k } \, , r_{ j } \, ,  \mathcal{ U } \leq \hat{ U } \; \mid \;
 C_{ \max }
-$$
+```
 
 The search is a Parallel Tempering (PT). Several replicas of the search run in parallel, each at its own
 temperature, and now and then they swap solutions. The hot ones wander, and the cold ones refine what reaches
